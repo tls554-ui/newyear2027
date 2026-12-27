@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 새해 복 많이 받으세요 — (주)서연씨지앤디 신용승 배상.</title>
+<meta name="description" content="다사다난했던 2026년을 보내며 — (주)서연씨지앤디 신용승 배상.">
+<meta name="theme-color" content="#040E1F">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://tls554-ui.github.io/newyear2027/">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)서연씨지앤디">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://tls554-ui.github.io/newyear2027/">
+<meta property="og:title" content="2027 새해 복 많이 받으세요">
+<meta property="og:description" content="다사다난했던 2026년을 보내며 — (주)서연씨지앤디 신용승 배상.">
+<meta property="og:image" content="https://tls554-ui.github.io/newyear2027/og.png">
+<meta property="og:image:secure_url" content="https://tls554-ui.github.io/newyear2027/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 새해 복 많이 받으세요 — (주)서연씨지앤디 신용승 배상.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 새해 복 많이 받으세요">
+<meta name="twitter:description" content="다사다난했던 2026년을 보내며 — (주)서연씨지앤디 신용승 배상.">
+<meta name="twitter:image" content="https://tls554-ui.github.io/newyear2027/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040E1F'/%3E%3Cpath d='M32 9 L37.2 26.8 L55 32 L37.2 37.2 L32 55 L26.8 37.2 L9 32 L26.8 26.8 Z' fill='%23F3D38C'/%3E%3C/svg%3E">
+<link rel="preload" href="NotoSerifKR-newyear.woff" as="font" type="font/woff" crossorigin>
+
+<style>
+@font-face{
+  font-family:'NewYearSerif';
+  src:url('NotoSerifKR-newyear.woff') format('woff');
+  font-weight:200 900;
+  font-style:normal;
+  font-display:swap;
+}
+*,*::before,*::after{box-sizing:border-box}
+:root{--cardw:min(100vw,460px);--pad:26px;--bg:#040E1F;--gold-line:rgba(240,206,134,.55)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none}
+body{
+  font-family:'NewYearSerif','Noto Serif KR','Apple SD Gothic Neo','Nanum Myeongjo',serif;
+  color:#F8F3E7;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  text-rendering:optimizeLegibility;
+}
+#nebula{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(70% 46% at 76% 86%, rgba(255,176,96,.085), transparent 62%),
+    radial-gradient(60% 42% at 16% 8%, rgba(72,114,196,.12), transparent 64%),
+    radial-gradient(120% 90% at 50% 50%, rgba(4,14,31,0) 40%, rgba(2,7,17,.55) 100%);
+}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+#viewport{
+  position:fixed;inset:0;z-index:2;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;
+  touch-action:pan-y;outline:none;
+}
+#viewport::-webkit-scrollbar{display:none}
+#track{position:relative;width:100%}
+
+/* ── 반복되는 카드(사이클) ── */
+.cycle{position:relative;width:100%;overflow:hidden}
+.stage{position:relative;width:var(--cardw);margin:0 auto;padding:58px var(--pad) 102px}
+
+.frame{
+  position:absolute;left:50%;top:10px;bottom:10px;width:calc(var(--cardw) - 20px);
+  transform:translateX(-50%);border:1px solid rgba(236,203,132,.46);border-radius:14px;
+  pointer-events:none;z-index:4;
+}
+.frame::before{content:"";position:absolute;inset:4.5px;border:1px solid rgba(236,203,132,.22);border-radius:9.5px}
+.tick{position:absolute;width:12px;height:12px;border:0 solid rgba(246,223,166,.78)}
+.tick.tl{left:12px;top:12px;border-left-width:1.6px;border-top-width:1.6px}
+.tick.tr{right:12px;top:12px;border-right-width:1.6px;border-top-width:1.6px}
+.tick.bl{left:12px;bottom:12px;border-left-width:1.6px;border-bottom-width:1.6px}
+.tick.br{right:12px;bottom:12px;border-right-width:1.6px;border-bottom-width:1.6px}
+
+/* 금빛 그라데이션 글자 */
+.gold{
+  background:linear-gradient(180deg,#FFF6DA 0%,#F9E3AA 36%,#F0CB80 72%,#D9AC5E 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;font-style:normal;
+}
+
+/* 장식 구분선 */
+.orn{display:block;margin:0 auto;height:12px;overflow:visible}
+.orn-top{width:132px;margin:0 auto 20px}
+.orn-head{width:134px;margin:22px auto 34px}
+.orn-mini{width:60px;height:10px;margin:14px auto}
+.orn-pre{width:60px;height:10px;margin:14px auto 2px}
+.orn-sig{width:94px;height:11px}
+.orn-epi{width:100px;height:12px;margin:0 auto 30px}
+.orn-close{width:132px;height:12px;margin:34px auto 0}
+
+/* 2026 → 2027 */
+.years{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin:0 0 30px;font-size:17px;font-weight:620;line-height:1;letter-spacing:.26em;padding-left:.26em;
+}
+.years .gold{filter:drop-shadow(0 1px 4px rgba(2,5,13,.7))}
+.years .arrow{width:56px;height:11px;flex:none;overflow:visible}
+
+/* 헤드라인 */
+.headline{
+  margin:0;text-align:center;font-size:clamp(28px,8.05vw,36px);font-weight:800;
+  letter-spacing:.01em;line-height:1.28;
+  filter:drop-shadow(0 3px 10px rgba(2,5,13,.72)) drop-shadow(0 0 16px rgba(255,208,126,.30));
+}
+
+/* 1~4연 */
+.stanza{text-align:center}
+.stanza p{
+  margin:0;font-size:15px;line-height:32px;font-weight:440;letter-spacing:.012em;
+  color:#F8F3E7;text-shadow:0 1px 3px rgba(2,5,13,.85),0 0 12px rgba(2,5,13,.5);
+}
+.stanza p .gold{font-weight:580;text-shadow:none;filter:drop-shadow(0 1px 3px rgba(2,5,13,.8))}
+
+/* 해돋이 + 서명 */
+.sunwrap{
+  position:relative;width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad));
+  aspect-ratio:756/1344;overflow:hidden;z-index:1;
+}
+.sunbg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.22) 9%,rgba(0,0,0,.72) 20%,#000 32%,#000 80%,rgba(0,0,0,.55) 94%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.22) 9%,rgba(0,0,0,.72) 20%,#000 32%,#000 80%,rgba(0,0,0,.55) 94%,transparent 100%);
+}
+.sunbody{position:relative;z-index:2;padding:calc(var(--cardw) * 0.169) var(--pad) 0}
+.sunwrap .stanza p{text-shadow:0 1px 3px rgba(2,5,13,.92),0 0 14px rgba(4,10,24,.78)}
+.sunwrap .orn-mini{margin:8px auto}
+.sigwrap{
+  position:absolute;left:0;right:0;top:88.5%;transform:translateY(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:9px;padding:0 14px;
+}
+.sig{margin:0;text-align:center;font-size:17.5px;font-weight:660;letter-spacing:.045em;line-height:1.4;white-space:nowrap}
+.sig .gold{filter:drop-shadow(0 2px 5px rgba(2,5,13,.85)) drop-shadow(0 0 10px rgba(255,205,120,.18))}
+
+/* 에필로그 10줄 */
+.epi{position:relative;margin-top:-22px;z-index:2;text-align:center}
+.epi-b{margin:0 0 18px}
+.epi-b p{
+  margin:0;font-size:14.5px;line-height:30px;font-weight:390;letter-spacing:.014em;
+  color:#F2ECDE;text-shadow:0 1px 3px rgba(2,5,13,.85),0 0 10px rgba(2,5,13,.45);
+}
+.epi-b p .gold{font-weight:540;text-shadow:none;filter:drop-shadow(0 1px 3px rgba(2,5,13,.8))}
+
+/* 하단 UI (음악 · 일시정지) */
+.ui{
+  position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:var(--cardw);z-index:6;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;pointer-events:none;
+}
+.ui button{
+  pointer-events:auto;font-family:inherit;cursor:pointer;color:#F8E7BE;
+  border:1px solid rgba(240,206,134,.55);background:rgba(6,16,34,.64);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 4px 18px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,244,214,.12);
+  -webkit-appearance:none;appearance:none;touch-action:manipulation;
+}
+#musicBtn{
+  height:38px;padding:0 15px;border-radius:19px;font-size:13.5px;font-weight:580;letter-spacing:.02em;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:background .25s,border-color .25s,color .25s,box-shadow .25s;
+}
+#musicBtn .ico{font-size:14px;line-height:1}
+#musicBtn.on{background:rgba(38,28,10,.62);border-color:rgba(250,224,164,.85);color:#FFEFC9;box-shadow:0 4px 22px rgba(240,190,100,.22),inset 0 1px 0 rgba(255,244,214,.18)}
+#musicBtn.beckon{animation:beckon 2.8s ease-in-out infinite}
+@keyframes beckon{
+  0%,100%{box-shadow:0 4px 18px rgba(0,0,0,.38),0 0 0 0 rgba(246,223,166,.32),inset 0 1px 0 rgba(255,244,214,.12)}
+  50%{box-shadow:0 4px 18px rgba(0,0,0,.38),0 0 0 8px rgba(246,223,166,0),inset 0 1px 0 rgba(255,244,214,.12)}
+}
+#playBtn{
+  width:38px;height:38px;border-radius:50%;font-size:12px;line-height:1;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .25s,border-color .25s;
+}
+#playBtn svg{width:13px;height:13px;display:block;fill:currentColor}
+#playBtn .ic-play{display:none}
+#playBtn.is-paused .ic-pause{display:none}
+#playBtn.is-paused .ic-play{display:block}
+#playBtn:active,#musicBtn:active{background:rgba(30,24,10,.7)}
+#hint{
+  position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 50px);
+  transform:translateX(-50%) translateY(6px);z-index:6;white-space:nowrap;pointer-events:none;
+  font-size:11.5px;letter-spacing:.02em;color:#EBD9AE;background:rgba(6,16,34,.72);
+  border:1px solid rgba(240,206,134,.28);border-radius:999px;padding:6px 13px;
+  opacity:0;transition:opacity .45s,transform .45s;
+}
+#hint.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#fade{position:fixed;left:0;right:0;bottom:0;height:86px;z-index:5;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,14,31,0) 0%,rgba(4,14,31,.5) 46%,rgba(4,14,31,.84) 100%)}
+
+@media (prefers-reduced-motion:reduce){
+  #musicBtn.beckon{animation:none}
+  #hint{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 금빛 그라데이션 defs + 장식 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="og" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="0">
+      <stop offset="0" stop-color="#F1D08A" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#F6DFA6" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#F1D08A" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="od" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="16">
+      <stop offset="0" stop-color="#FFF3CE"/>
+      <stop offset="1" stop-color="#D8AC60"/>
+    </linearGradient>
+    <linearGradient id="oa" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="76" y2="0">
+      <stop offset="0" stop-color="#E9C784" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FBEBBD"/>
+    </linearGradient>
+    <symbol id="orn-full" viewBox="0 0 300 16">
+      <circle cx="6" cy="8" r="2.1" fill="url(#od)"/>
+      <line x1="15" y1="8" x2="132" y2="8" stroke="url(#og)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+      <path fill-rule="evenodd" fill="url(#od)" d="M150 1.4 L156.6 8 L150 14.6 L143.4 8 Z M150 5.1 L147.1 8 L150 10.9 L152.9 8 Z"/>
+      <line x1="168" y1="8" x2="285" y2="8" stroke="url(#og)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+      <circle cx="294" cy="8" r="2.1" fill="url(#od)"/>
+    </symbol>
+    <symbol id="orn-plain" viewBox="0 0 300 16">
+      <line x1="22" y1="8" x2="133" y2="8" stroke="url(#og)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+      <path fill="url(#od)" d="M150 3.4 L154.6 8 L150 12.6 L145.4 8 Z"/>
+      <line x1="167" y1="8" x2="278" y2="8" stroke="url(#og)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="nebula" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<div id="viewport" tabindex="-1">
+  <div id="track">
+
+    <!-- ══════════ 카드 1 (반복 단위) ══════════ -->
+    <main class="cycle" data-cycle>
+      <div class="frame" aria-hidden="true">
+        <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+      </div>
+      <div class="stage">
+
+        <svg class="orn orn-top" viewBox="0 0 300 16" aria-hidden="true" focusable="false"><use href="#orn-full"/></svg>
+
+        <div class="years" aria-label="2026년에서 2027년으로">
+          <span class="gold">2026</span>
+          <svg class="arrow" viewBox="0 0 76 14" aria-hidden="true" focusable="false">
+            <line x1="2" y1="7" x2="66" y2="7" stroke="url(#oa)" stroke-width="1.5" stroke-linecap="round"/>
+            <polyline points="57.5,1.8 66,7 57.5,12.2" fill="none" stroke="#FBEBBD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="gold">2027</span>
+        </div>
+
+        <h1 class="headline"><span class="gold">새해 복 많이 받으세요</span></h1>
+
+        <svg class="orn orn-head" viewBox="0 0 300 16" aria-hidden="true" focusable="false"><use href="#orn-full"/></svg>
+
+        <div class="poem">
+          <div class="stanza">
+            <p>다사다난했던 <em class="gold">2026년</em>을</p>
+            <p>아쉬움 가득 보내며,</p>
+            <p>한 해 동안 애써 오신 노고에</p>
+            <p>깊은 감사를 드립니다.</p>
+          </div>
+          <svg class="orn orn-mini" viewBox="0 0 300 16" aria-hidden="true" focusable="false"><use href="#orn-plain"/></svg>
+          <div class="stanza">
+            <p>유난히 쉽지 않았던 경기와</p>
+            <p>현장의 무게 속에서도</p>
+            <p>끝까지 버텨 내신 모든 분께</p>
+            <p>진심 어린 <em class="gold">격려</em>를 전합니다.</p>
+          </div>
+          <svg class="orn orn-pre" viewBox="0 0 300 16" aria-hidden="true" focusable="false"><use href="#orn-plain"/></svg>
+        </div>
+
+        <section class="sunwrap" aria-label="해돋이와 서명">
+          <img class="sunbg" src="sunrise.jpg" width="756" height="1344" alt="" decoding="async">
+          <div class="sunbody">
+            <div class="stanza">
+              <p>설레는 마음으로 맞이하는 <em class="gold">2027년,</em></p>
+              <p>조금씩 숨이 트이고</p>
+              <p>흘린 땀만큼 반드시</p>
+              <p><em class="gold">더 나은 날</em>이 오리라 믿습니다.</p>
+            </div>
+            <svg class="orn orn-mini" viewBox="0 0 300 16" aria-hidden="true" focusable="false"><use href="#orn-plain"/></svg>
+            <div class="stanza">
+              <p><em class="gold">건강과 평안</em>이 늘 함께하시고</p>
+              <p>모든 가정과 일터에</p>
+              <p><em class="gold">기쁜 소식</em>이 가득하기를</p>
+              <p>진심으로 기원합니다.</p>
+            </div>
+          </div>
+          <div class="sigwrap">
+            <svg class="orn orn-sig" viewBox="0 0 300 16" aria-hidden="true" focusable="false"><use href="#orn-full"/></svg>
+            <p class="sig"><span class="gold">(주)서연씨지앤디 신용승 배상.</span></p>
+          </div>
+        </section>
+
+        <section class="epi" aria-label="에필로그">
+          <svg class="orn orn-epi" viewBox="0 0 300 16" aria-hidden="true" focusable="false"><use href="#orn-full"/></svg>
+          <div class="epi-b">
+            <p>한 걸음씩,</p>
+            <p>조급하지 않아도 <em class="gold">괜찮습니다.</em></p>
+          </div>
+          <div class="epi-b">
+            <p>겨울이 아무리 길어도</p>
+            <p><em class="gold">새벽</em>은 어김없이 찾아옵니다.</p>
+          </div>
+          <div class="epi-b">
+            <p>올 한 해도, 당신의 편에 서서</p>
+            <p>조용히 <em class="gold">응원하겠습니다.</em></p>
+          </div>
+          <div class="epi-b">
+            <p>부디 아프지 마시고,</p>
+            <p><em class="gold">웃는 날</em>이 더 많은 한 해 되세요.</p>
+          </div>
+          <div class="epi-b">
+            <p><em class="gold">2027년,</em> 다시 만날 모든 순간에</p>
+            <p><em class="gold">따뜻한 빛</em>이 머물기를.</p>
+          </div>
+          <svg class="orn orn-close" viewBox="0 0 300 16" aria-hidden="true" focusable="false"><use href="#orn-full"/></svg>
+        </section>
+
+      </div>
+    </main>
+    <!-- 카드 2(복제)는 스크립트가 붙입니다 -->
+
+  </div>
+</div>
+
+<div id="fade" aria-hidden="true"></div>
+<div id="hint" role="status" aria-live="polite"></div>
+
+<div class="ui">
+  <button id="musicBtn" class="beckon" type="button" aria-pressed="false" aria-label="배경음악 켜기"><span class="ico">🎵</span><span class="lbl">음악 켜기</span></button>
+  <button id="playBtn" type="button" aria-pressed="false" aria-label="자동 스크롤 일시정지"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ic-pause" d="M6.6 4.8h3.8v14.4H6.6zM13.6 4.8h3.8v14.4h-3.8z"/><path class="ic-play" d="M7.8 4.6v14.8L19.4 12z"/></svg></button>
+</div>
+
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+
+<script>
+(function(){
+  'use strict';
+  var vp = document.getElementById('viewport');
+  var track = document.getElementById('track');
+  var cycle = track.querySelector('.cycle');
+  var bgm = document.getElementById('bgm');
+  var musicBtn = document.getElementById('musicBtn');
+  var playBtn = document.getElementById('playBtn');
+  var hint = document.getElementById('hint');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 반복 카드 복제 (무한 루프용) ── */
+  var clone = cycle.cloneNode(true);
+  clone.classList.add('is-clone');
+  clone.removeAttribute('data-cycle');
+  clone.setAttribute('aria-hidden', 'true');
+  if ('inert' in clone) clone.inert = true;
+  track.appendChild(clone);
+
+  /* ── 측정 ── */
+  var H = 0;
+  function measure(){
+    var h = cycle.getBoundingClientRect().height;
+    if (h > 0) { H = h; }
+  }
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.addEventListener('load', measure);
+  window.addEventListener('resize', measure);
+  window.addEventListener('orientationchange', function(){ setTimeout(measure, 200); });
+
+  /* ── 자동 스크롤 상태 ── */
+  var SPEED = 30;                 // px / s (영상카드와 같은 여유로운 속도)
+  var RESUME_MS = 3000;           // 손 조작 후 다시 흘러가기까지
+  var pos = 0;
+  var autoRamp = 0;               // 0 → 1 부드럽게 출발
+  var hold = false;               // 손가락/휠로 조작 중
+  var userPaused = false;         // ⏸ 버튼으로 정지
+  var resumeAt = 0;               // 이 시각(ms) 전에는 재개 안 함
+  var lastTs = 0;
+  var autoWriting = false;
+  var hintTimer = 0;
+
+  if (reduce) { setPaused(true, true); }
+
+  function showHint(text, ms){
+    hint.textContent = text;
+    hint.classList.add('show');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function(){ hint.classList.remove('show'); }, ms || 2400);
+  }
+  function hideHint(){ hint.classList.remove('show'); }
+
+  function beginHold(){
+    if (hold) return;
+    hold = true;
+    autoRamp = 0;
+    resumeAt = 0;
+    hideHint();
+  }
+  function endHold(){
+    if (!hold) return;
+    hold = false;
+    if (H > 0) pos = vp.scrollTop % H;
+    resumeAt = performance.now() + RESUME_MS;
+    if (!userPaused && !reduce) showHint('잠시 멈춤 · 3초 뒤 다시 흘러갑니다', 2500);
+  }
+
+  /* 터치 · 마우스 · 휠 · 키보드 */
+  vp.addEventListener('touchstart', function(){ beginHold(); }, {passive:true});
+  vp.addEventListener('touchmove', function(){ beginHold(); }, {passive:true});
+  vp.addEventListener('touchend', function(){ endHold(); }, {passive:true});
+  vp.addEventListener('touchcancel', function(){ endHold(); }, {passive:true});
+
+  vp.addEventListener('pointerdown', function(e){
+    if (e.pointerType === 'mouse') beginHold();
+  });
+  window.addEventListener('pointerup', function(e){
+    if (e.pointerType === 'mouse' && hold) endHold();
+  });
+
+  var wheelTimer = 0;
+  vp.addEventListener('wheel', function(){
+    beginHold();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(endHold, 320);
+  }, {passive:true});
+
+  var keyTimer = 0;
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === ' ') {
+      e.preventDefault();
+      beginHold();
+      var dy = (e.key === 'ArrowUp' || e.key === 'PageUp') ? -260 : 260;
+      vp.scrollBy({top: dy, behavior: reduce ? 'auto' : 'smooth'});
+      clearTimeout(keyTimer);
+      keyTimer = setTimeout(endHold, 420);
+    }
+  });
+
+  /* ── 일시정지/재생 버튼 ── */
+  function setPaused(v, silent){
+    userPaused = !!v;
+    playBtn.classList.toggle('is-paused', userPaused);
+    playBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+    playBtn.setAttribute('aria-label', userPaused ? '자동 스크롤 다시 시작' : '자동 스크롤 일시정지');
+    if (!userPaused) { resumeAt = 0; hideHint(); }
+    else if (!silent) showHint('자동 스크롤을 멈췄습니다', 1600);
+  }
+  playBtn.addEventListener('click', function(){
+    setPaused(!userPaused);
+  });
+
+  /* ── 배경음악 ── */
+  var musicOn = false;
+  var fadeTimer = 0;
+  var musicTried = false;
+
+  function setMusicUI(){
+    musicBtn.classList.toggle('on', musicOn);
+    musicBtn.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
+    musicBtn.setAttribute('aria-label', musicOn ? '배경음악 끄기' : '배경음악 켜기');
+    musicBtn.querySelector('.ico').textContent = musicOn ? '🔇' : '🎵';
+    musicBtn.querySelector('.lbl').textContent = musicOn ? '음악 끄기' : '음악 켜기';
+  }
+  function fadeTo(target, ms, done){
+    clearInterval(fadeTimer);
+    var from = bgm.volume;
+    var t0 = performance.now();
+    fadeTimer = setInterval(function(){
+      var u = Math.min(1, (performance.now() - t0) / ms);
+      var v = from + (target - from) * u;
+      try { bgm.volume = Math.max(0, Math.min(1, v)); } catch(err){}
+      if (u >= 1) { clearInterval(fadeTimer); if (done) done(); }
+    }, 40);
+  }
+  function playMusic(){
+    musicTried = true;
+    musicBtn.classList.remove('beckon');
+    try {
+      bgm.volume = 0;
+      var p = bgm.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function(){
+          musicOn = true; setMusicUI(); fadeTo(0.85, 800);
+        }).catch(function(){
+          musicOn = false; setMusicUI();
+        });
+      } else {
+        musicOn = true; setMusicUI(); fadeTo(0.85, 800);
+      }
+    } catch(err){
+      musicOn = false; setMusicUI();
+    }
+  }
+  function stopMusic(){
+    musicOn = false; setMusicUI();
+    fadeTo(0, 280, function(){ if (!musicOn) { try { bgm.pause(); } catch(err){} } });
+  }
+  musicBtn.addEventListener('click', function(){
+    if (musicOn) stopMusic(); else playMusic();
+  });
+
+  /* 첫 터치에 자연스럽게 재생 시도 (하단 버튼 터치는 제외) */
+  var firstGesture = false;
+  function onFirstGesture(e){
+    if (firstGesture) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('.ui')) return;
+    firstGesture = true;
+    musicBtn.classList.remove('beckon');
+    if (!musicOn) playMusic();
+  }
+  document.addEventListener('pointerdown', onFirstGesture, {capture:true, passive:true});
+  document.addEventListener('touchstart', onFirstGesture, {capture:true, passive:true});
+
+  /* 로드 시 자동재생도 조용히 시도 (허용된 브라우저에서만 성공) */
+  window.addEventListener('load', function(){
+    if (musicTried) return;
+    try {
+      bgm.volume = 0;
+      var p = bgm.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function(){
+          if (!musicTried) { musicTried = true; musicOn = true; setMusicUI(); musicBtn.classList.remove('beckon'); fadeTo(0.85, 900); }
+          else if (!musicOn) { try { bgm.pause(); } catch(err){} }
+        }).catch(function(){});
+      }
+    } catch(err){}
+  });
+
+  document.addEventListener('visibilitychange', function(){
+    lastTs = 0;
+  });
+
+  /* ── 별빛 입자 캔버스 ── */
+  var cvs = document.getElementById('stars');
+  var ctx = cvs.getContext('2d');
+  var W = 0, VH = 0, DPR = 1;
+  var parts = [];
+  var PAL = [[255,231,188],[244,247,255],[206,221,255]];
+  var sprites = [];
+  var spriteSpec = [[255,238,206],[244,247,255],[210,224,255]];
+
+  function makeSprites(){
+    sprites = [];
+    for (var i = 0; i < spriteSpec.length; i++){
+      var c = spriteSpec[i];
+      var s = document.createElement('canvas');
+      s.width = s.height = 64;
+      var g = s.getContext('2d');
+      var rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      rg.addColorStop(0.0, 'rgba(255,250,238,1)');
+      rg.addColorStop(0.12, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.85)');
+      rg.addColorStop(0.34, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.22)');
+      rg.addColorStop(1.0, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0)');
+      g.fillStyle = rg;
+      g.fillRect(0, 0, 64, 64);
+      sprites.push(s);
+    }
+  }
+
+  function initStars(){
+    var n = Math.round(Math.min(84, Math.max(44, W * VH / 5400)));
+    parts = [];
+    for (var i = 0; i < n; i++){
+      var big = Math.random() < 0.14;
+      var cp = Math.random();
+      var ci = cp < 0.64 ? 0 : (cp < 0.86 ? 1 : 2);
+      parts.push({
+        x: Math.random() * W,
+        y: Math.random() * VH,
+        r: big ? 0.95 + Math.random() * 0.9 : 0.3 + Math.random() * 0.65,
+        a: big ? 0.55 + Math.random() * 0.38 : 0.22 + Math.random() * 0.46,
+        tw: 0.45 + Math.random() * 1.5,
+        ph: Math.random() * 6.2832,
+        vy: 1.4 + Math.random() * 5.2,
+        vx: (Math.random() - 0.5) * 1.4,
+        c: ci,
+        big: big
+      });
+    }
+  }
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    VH = window.innerHeight;
+    cvs.width = Math.round(W * DPR);
+    cvs.height = Math.round(VH * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    initStars();
+    drawStars(0, 0, true);
+    measure();
+  }
+
+  function drawStars(t, dt, still){
+    ctx.clearRect(0, 0, W, VH);
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      if (!still && dt > 0){
+        p.y -= p.vy * dt;
+        p.x += p.vx * dt;
+        if (p.y < -14) { p.y = VH + 12; p.x = Math.random() * W; }
+        if (p.x < -12) p.x = W + 10; else if (p.x > W + 12) p.x = -10;
+      }
+      var twk = 0.56 + 0.44 * Math.sin(t * p.tw + p.ph);
+      var al = p.a * twk;
+      if (al <= 0.01) continue;
+      if (p.big){
+        var sz = p.r * 22;
+        ctx.globalAlpha = Math.min(1, al * 1.05);
+        ctx.drawImage(sprites[p.c], p.x - sz / 2, p.y - sz / 2, sz, sz);
+      } else {
+        var c = PAL[p.c];
+        ctx.globalAlpha = al;
+        ctx.fillStyle = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fill();
+        if (p.r > 0.72){
+          ctx.globalAlpha = al * 0.16;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.1, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  makeSprites();
+  resize();
+  window.addEventListener('resize', function(){
+    clearTimeout(resize._t);
+    resize._t = setTimeout(resize, 120);
+  });
+
+  /* ── 메인 루프 ── */
+  var startT = 0;
+  function frame(ts){
+    if (!startT) startT = ts;
+    if (!lastTs) lastTs = ts;
+    var dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (dt > 0.1) dt = 0.1;
+    if (dt < 0) dt = 0;
+
+    drawStars((ts - startT) / 1000, reduce ? 0 : dt, reduce);
+
+    var canAuto = !reduce && !hold && !userPaused && (resumeAt === 0 || ts >= resumeAt);
+    if (canAuto){
+      autoRamp = Math.min(1, autoRamp + dt / 0.7);
+      if (H > 0 && autoRamp > 0){
+        pos += SPEED * autoRamp * dt;
+        if (pos >= H) pos -= H;
+        if (pos < 0) pos = 0;
+        autoWriting = true;
+        vp.scrollTop = pos;
+        autoWriting = false;
+      }
+    } else {
+      autoRamp = 0;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* 자동 스크롤 중이 아닐 때만 사용자가 움직인 위치를 기억 (자동 기록과 섞이지 않게) */
+  vp.addEventListener('scroll', function(){
+    if (!autoWriting && autoRamp <= 0.001 && H > 0){
+      pos = vp.scrollTop % H;
+      if (pos < 0) pos = 0;
+    }
+  }, {passive:true});
+
+  setMusicUI();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
