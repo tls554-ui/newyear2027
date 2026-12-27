@@ -6,6 +6,9 @@
 <title>2027 새해 복 많이 받으세요 — (주)서연씨지앤디 신용승 배상.</title>
 <meta name="description" content="다사다난했던 2026년을 보내며 — (주)서연씨지앤디 신용승 배상.">
 <meta name="theme-color" content="#040E1F">
+<meta name="color-scheme" content="dark only">
+<meta name="supported-color-schemes" content="dark">
+<meta name="darkreader-lock">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://tls554-ui.github.io/newyear2027/">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,12 +43,14 @@
   font-display:swap;
 }
 *,*::before,*::after{box-sizing:border-box}
-:root{--cardw:min(100vw,460px);--pad:26px;--bg:#040E1F;--gold-line:rgba(240,206,134,.55)}
+:root{color-scheme:dark only;--cardw:min(100vw,460px);--pad:26px;--bg:#040E1F;--gold:#FFE680;--gold-2:#FFD95A;--gold-soft:#F7D774;--gold-line:#F7D774}
+html{color-scheme:dark only}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none}
 body{
   font-family:'NewYearSerif','Noto Serif KR','Apple SD Gothic Neo','Nanum Myeongjo',serif;
   color:#F8F3E7;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
   text-rendering:optimizeLegibility;
+  forced-color-adjust:none;
 }
 #nebula{
   position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -69,21 +74,21 @@ body{
 
 .frame{
   position:absolute;left:50%;top:10px;bottom:10px;width:calc(var(--cardw) - 20px);
-  transform:translateX(-50%);border:1px solid rgba(236,203,132,.46);border-radius:14px;
+  transform:translateX(-50%);border:1px solid #C9A85E;border-radius:14px;
+  box-shadow:0 0 10px rgba(255,224,120,.16);
   pointer-events:none;z-index:4;
 }
-.frame::before{content:"";position:absolute;inset:4.5px;border:1px solid rgba(236,203,132,.22);border-radius:9.5px}
-.tick{position:absolute;width:12px;height:12px;border:0 solid rgba(246,223,166,.78)}
+.frame::before{content:"";position:absolute;inset:4.5px;border:1px solid #8A784F;border-radius:9.5px}
+.tick{position:absolute;width:12px;height:12px;border:0 solid #FFE680}
 .tick.tl{left:12px;top:12px;border-left-width:1.6px;border-top-width:1.6px}
 .tick.tr{right:12px;top:12px;border-right-width:1.6px;border-top-width:1.6px}
 .tick.bl{left:12px;bottom:12px;border-left-width:1.6px;border-bottom-width:1.6px}
 .tick.br{right:12px;bottom:12px;border-right-width:1.6px;border-bottom-width:1.6px}
 
-/* 금빛 그라데이션 글자 */
+/* 금빛 글자 — 고정 단색 샴페인 골드 (그라데이션·투명 채움 없음: 삼성 인터넷/카톡 인앱 다크모드에서도 선명) */
 .gold{
-  background:linear-gradient(180deg,#FFF6DA 0%,#F9E3AA 36%,#F0CB80 72%,#D9AC5E 100%);
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;-webkit-text-fill-color:transparent;font-style:normal;
+  color:#FFE680;-webkit-text-fill-color:#FFE680;font-style:normal;
+  text-shadow:0 0 18px rgba(255,224,120,.45),0 1px 2px rgba(0,0,0,.55);
 }
 
 /* 장식 구분선 */
@@ -101,14 +106,18 @@ body{
   display:flex;align-items:center;justify-content:center;gap:16px;
   margin:0 0 30px;font-size:17px;font-weight:620;line-height:1;letter-spacing:.26em;padding-left:.26em;
 }
-.years .gold{filter:drop-shadow(0 1px 4px rgba(2,5,13,.7))}
+.years .gold{color:#FFE27A;-webkit-text-fill-color:#FFE27A;text-shadow:0 0 14px rgba(255,226,122,.5),0 1px 2px rgba(0,0,0,.6)}
 .years .arrow{width:56px;height:11px;flex:none;overflow:visible}
 
 /* 헤드라인 */
 .headline{
   margin:0;text-align:center;font-size:clamp(28px,8.05vw,36px);font-weight:800;
   letter-spacing:.01em;line-height:1.28;
-  filter:drop-shadow(0 3px 10px rgba(2,5,13,.72)) drop-shadow(0 0 16px rgba(255,208,126,.30));
+  filter:drop-shadow(0 3px 10px rgba(2,5,13,.72));
+}
+.headline .gold{
+  color:#FFE680;-webkit-text-fill-color:#FFE680;
+  text-shadow:0 0 20px rgba(255,222,110,.5),0 0 6px rgba(255,240,190,.28),0 2px 4px rgba(0,0,0,.55);
 }
 
 /* 1~4연 */
@@ -117,7 +126,7 @@ body{
   margin:0;font-size:15px;line-height:32px;font-weight:440;letter-spacing:.012em;
   color:#F8F3E7;text-shadow:0 1px 3px rgba(2,5,13,.85),0 0 12px rgba(2,5,13,.5);
 }
-.stanza p .gold{font-weight:580;text-shadow:none;filter:drop-shadow(0 1px 3px rgba(2,5,13,.8))}
+.stanza p .gold{color:#FFE17D;-webkit-text-fill-color:#FFE17D;font-weight:640;text-shadow:0 0 12px rgba(255,225,125,.5),0 1px 2px rgba(0,0,0,.75)}
 
 /* 해돋이 + 서명 */
 .sunwrap{
@@ -137,7 +146,7 @@ body{
   display:flex;flex-direction:column;align-items:center;gap:9px;padding:0 14px;
 }
 .sig{margin:0;text-align:center;font-size:17.5px;font-weight:660;letter-spacing:.045em;line-height:1.4;white-space:nowrap}
-.sig .gold{filter:drop-shadow(0 2px 5px rgba(2,5,13,.85)) drop-shadow(0 0 10px rgba(255,205,120,.18))}
+.sig .gold{color:#FFE680;-webkit-text-fill-color:#FFE680;text-shadow:0 0 16px rgba(255,222,120,.5),0 2px 5px rgba(2,5,13,.85)}
 
 /* 에필로그 10줄 */
 .epi{position:relative;margin-top:-22px;z-index:2;text-align:center}
@@ -146,7 +155,7 @@ body{
   margin:0;font-size:14.5px;line-height:30px;font-weight:390;letter-spacing:.014em;
   color:#F2ECDE;text-shadow:0 1px 3px rgba(2,5,13,.85),0 0 10px rgba(2,5,13,.45);
 }
-.epi-b p .gold{font-weight:540;text-shadow:none;filter:drop-shadow(0 1px 3px rgba(2,5,13,.8))}
+.epi-b p .gold{color:#FFE17D;-webkit-text-fill-color:#FFE17D;font-weight:620;text-shadow:0 0 12px rgba(255,225,125,.5),0 1px 2px rgba(0,0,0,.75)}
 
 /* 하단 UI (음악 · 일시정지) */
 .ui{
@@ -155,8 +164,8 @@ body{
   padding:0 24px;pointer-events:none;
 }
 .ui button{
-  pointer-events:auto;font-family:inherit;cursor:pointer;color:#F8E7BE;
-  border:1px solid rgba(240,206,134,.55);background:rgba(6,16,34,.64);
+  pointer-events:auto;font-family:inherit;cursor:pointer;color:#F8E7BE;-webkit-text-fill-color:#F8E7BE;
+  border:1px solid #D9BC72;background:rgba(6,16,34,.64);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   box-shadow:0 4px 18px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,244,214,.12);
   -webkit-appearance:none;appearance:none;touch-action:manipulation;
@@ -167,7 +176,7 @@ body{
   transition:background .25s,border-color .25s,color .25s,box-shadow .25s;
 }
 #musicBtn .ico{font-size:14px;line-height:1}
-#musicBtn.on{background:rgba(38,28,10,.62);border-color:rgba(250,224,164,.85);color:#FFEFC9;box-shadow:0 4px 22px rgba(240,190,100,.22),inset 0 1px 0 rgba(255,244,214,.18)}
+#musicBtn.on{background:rgba(38,28,10,.62);border-color:#FFE680;color:#FFEFC9;-webkit-text-fill-color:#FFEFC9;box-shadow:0 4px 22px rgba(240,190,100,.22),inset 0 1px 0 rgba(255,244,214,.18)}
 #musicBtn.beckon{animation:beckon 2.8s ease-in-out infinite}
 @keyframes beckon{
   0%,100%{box-shadow:0 4px 18px rgba(0,0,0,.38),0 0 0 0 rgba(246,223,166,.32),inset 0 1px 0 rgba(255,244,214,.12)}
@@ -186,8 +195,8 @@ body{
 #hint{
   position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 50px);
   transform:translateX(-50%) translateY(6px);z-index:6;white-space:nowrap;pointer-events:none;
-  font-size:11.5px;letter-spacing:.02em;color:#EBD9AE;background:rgba(6,16,34,.72);
-  border:1px solid rgba(240,206,134,.28);border-radius:999px;padding:6px 13px;
+  font-size:11.5px;letter-spacing:.02em;color:#F3E2B8;-webkit-text-fill-color:#F3E2B8;background:rgba(6,16,34,.72);
+  border:1px solid #BFA35E;border-radius:999px;padding:6px 13px;
   opacity:0;transition:opacity .45s,transform .45s;
 }
 #hint.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -205,30 +214,17 @@ body{
 <!-- 금빛 그라데이션 defs + 장식 심볼 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="og" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="0">
-      <stop offset="0" stop-color="#F1D08A" stop-opacity=".18"/>
-      <stop offset=".5" stop-color="#F6DFA6" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#F1D08A" stop-opacity=".18"/>
-    </linearGradient>
-    <linearGradient id="od" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="16">
-      <stop offset="0" stop-color="#FFF3CE"/>
-      <stop offset="1" stop-color="#D8AC60"/>
-    </linearGradient>
-    <linearGradient id="oa" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="76" y2="0">
-      <stop offset="0" stop-color="#E9C784" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#FBEBBD"/>
-    </linearGradient>
     <symbol id="orn-full" viewBox="0 0 300 16">
-      <circle cx="6" cy="8" r="2.1" fill="url(#od)"/>
-      <line x1="15" y1="8" x2="132" y2="8" stroke="url(#og)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
-      <path fill-rule="evenodd" fill="url(#od)" d="M150 1.4 L156.6 8 L150 14.6 L143.4 8 Z M150 5.1 L147.1 8 L150 10.9 L152.9 8 Z"/>
-      <line x1="168" y1="8" x2="285" y2="8" stroke="url(#og)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
-      <circle cx="294" cy="8" r="2.1" fill="url(#od)"/>
+      <circle cx="6" cy="8" r="2.1" fill="#FFE680"/>
+      <line x1="15" y1="8" x2="132" y2="8" stroke="#F7D774" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+      <path fill-rule="evenodd" fill="#FFE680" d="M150 1.4 L156.6 8 L150 14.6 L143.4 8 Z M150 5.1 L147.1 8 L150 10.9 L152.9 8 Z"/>
+      <line x1="168" y1="8" x2="285" y2="8" stroke="#F7D774" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+      <circle cx="294" cy="8" r="2.1" fill="#FFE680"/>
     </symbol>
     <symbol id="orn-plain" viewBox="0 0 300 16">
-      <line x1="22" y1="8" x2="133" y2="8" stroke="url(#og)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
-      <path fill="url(#od)" d="M150 3.4 L154.6 8 L150 12.6 L145.4 8 Z"/>
-      <line x1="167" y1="8" x2="278" y2="8" stroke="url(#og)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+      <line x1="22" y1="8" x2="133" y2="8" stroke="#F7D774" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+      <path fill="#FFE680" d="M150 3.4 L154.6 8 L150 12.6 L145.4 8 Z"/>
+      <line x1="167" y1="8" x2="278" y2="8" stroke="#F7D774" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
     </symbol>
   </defs>
 </svg>
@@ -251,8 +247,8 @@ body{
         <div class="years" aria-label="2026년에서 2027년으로">
           <span class="gold">2026</span>
           <svg class="arrow" viewBox="0 0 76 14" aria-hidden="true" focusable="false">
-            <line x1="2" y1="7" x2="66" y2="7" stroke="url(#oa)" stroke-width="1.5" stroke-linecap="round"/>
-            <polyline points="57.5,1.8 66,7 57.5,12.2" fill="none" stroke="#FBEBBD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="2" y1="7" x2="66" y2="7" stroke="#FFE27A" stroke-width="1.5" stroke-linecap="round"/>
+            <polyline points="57.5,1.8 66,7 57.5,12.2" fill="none" stroke="#FFF4C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span class="gold">2027</span>
         </div>
