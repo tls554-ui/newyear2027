@@ -85,7 +85,7 @@ body{
 .tick.bl{left:12px;bottom:12px;border-left-width:1.6px;border-bottom-width:1.6px}
 .tick.br{right:12px;bottom:12px;border-right-width:1.6px;border-bottom-width:1.6px}
 
-/* 금빛 글자 — 고정 단색 샴페인 골드 (그라데이션·투명 채움 없음: 삼성 인터넷/카톡 인앱 다크모드에서도 선명) */
+/* 금빛 글자 — 밝은 단색 폴백(#FFE680) + @supports에서 샴페인 골드 그라데이션 복원 */
 .gold{
   color:#FFE680;-webkit-text-fill-color:#FFE680;font-style:normal;
   text-shadow:0 0 18px rgba(255,224,120,.45),0 1px 2px rgba(0,0,0,.55);
@@ -156,6 +156,34 @@ body{
   color:#F2ECDE;text-shadow:0 1px 3px rgba(2,5,13,.85),0 0 10px rgba(2,5,13,.45);
 }
 .epi-b p .gold{color:#FFE17D;-webkit-text-fill-color:#FFE17D;font-weight:620;text-shadow:0 0 12px rgba(255,225,125,.5),0 1px 2px rgba(0,0,0,.75)}
+
+/* 금빛 그라데이션 복원 — 밝은 크림골드 → 샴페인골드 → 리치골드 (어두운 갈색톤 없음). 미지원 시 위 단색 폴백 유지 */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .gold,
+  .years .gold,
+  .headline .gold{
+    background:linear-gradient(180deg,#FFF7CC 0%,#FFE27A 45%,#D9A73E 78%,#FFE999 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 0 12px rgba(255,224,120,.35));
+  }
+  .sig .gold{
+    background:linear-gradient(180deg,#FFF7CC 0%,#FFE27A 45%,#D9A73E 78%,#FFE999 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 0 12px rgba(255,224,120,.35)) drop-shadow(0 2px 4px rgba(2,5,13,.85));
+  }
+  .stanza p .gold,
+  .epi-b p .gold{
+    background:linear-gradient(180deg,#FFF0A6 0%,#F2C95C 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 0 8px rgba(255,224,120,.28));
+  }
+}
 
 /* 하단 UI (음악 · 일시정지) */
 .ui{
