@@ -32,12 +32,12 @@
 <meta name="twitter:image" content="https://tls554-ui.github.io/newyear2027/og.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040E1F'/%3E%3Cpath d='M32 9 L37.2 26.8 L55 32 L37.2 37.2 L32 55 L26.8 37.2 L9 32 L26.8 26.8 Z' fill='%23F3D38C'/%3E%3C/svg%3E">
-<link rel="preload" href="NotoSerifKR-newyear.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="NotoSerifKR-newyear.woff?v=3" as="font" type="font/woff" crossorigin>
 
 <style>
 @font-face{
   font-family:'NewYearSerif';
-  src:url('NotoSerifKR-newyear.woff') format('woff');
+  src:url('NotoSerifKR-newyear.woff?v=3') format('woff');
   font-weight:200 900;
   font-style:normal;
   font-display:swap;
@@ -85,8 +85,9 @@ body{
 .tick.bl{left:12px;bottom:12px;border-left-width:1.6px;border-bottom-width:1.6px}
 .tick.br{right:12px;bottom:12px;border-right-width:1.6px;border-bottom-width:1.6px}
 
-/* 금빛 글자 — 밝은 단색 폴백(#FFE680) + @supports에서 샴페인 골드 그라데이션 복원 */
+/* 금빛 글자 — 밝은 단색 폴백(#FFE680) + @supports에서 고대비 리치 메탈릭 골드 그라데이션 */
 .gold{
+  display:inline-block;
   color:#FFE680;-webkit-text-fill-color:#FFE680;font-style:normal;
   text-shadow:0 0 18px rgba(255,224,120,.45),0 1px 2px rgba(0,0,0,.55);
 }
@@ -157,32 +158,57 @@ body{
 }
 .epi-b p .gold{color:#FFE17D;-webkit-text-fill-color:#FFE17D;font-weight:620;text-shadow:0 0 12px rgba(255,225,125,.5),0 1px 2px rgba(0,0,0,.75)}
 
-/* 금빛 그라데이션 복원 — 밝은 크림골드 → 샴페인골드 → 리치골드 (어두운 갈색톤 없음). 미지원 시 위 단색 폴백 유지 */
+/* 리치 메탈릭 골드 그라데이션 — 흰 크림(#FFFFFF) → 샴페인(#FFF2B2) → 금(#FFD24C) → 깊은 호박금(#B87612) → 밝은 금(#FFE57F)
+   · inline-block 필수: 삼성 인터넷/WebView에서 inline 요소 background-clip:text 미적용 버그 방지
+   · 헤드라인·연도·서명에는 7초마다 금빛 빛이 글씨 위를 스치는 goldSweep 반짝임 */
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .gold,
   .years .gold,
+  .headline .gold,
+  .sig .gold,
+  .stanza p .gold,
+  .stanza p em.gold,
+  .epi-b p .gold,
+  .epi-b p em.gold{
+    display:inline-block !important;
+    background-image:
+      linear-gradient(105deg, rgba(255,255,255,0) 18%, rgba(255,250,225,.45) 40%, rgba(255,255,255,.95) 50%, rgba(255,250,225,.45) 60%, rgba(255,255,255,0) 82%),
+      linear-gradient(180deg, #FFFFFF 0%, #FFF2B2 24%, #FFD24C 52%, #B87612 78%, #FFE57F 100%) !important;
+    background-size: 60% 100%, 100% 100%;
+    background-position: 250% 0, 0 0;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text !important; background-clip: text !important;
+    color: transparent !important; -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    filter: drop-shadow(0 0 12px rgba(255,214,110,.42));
+  }
+  .years .gold,
+  .headline .gold,
+  .sig .gold{
+    animation: goldSweep 7s linear infinite;
+  }
   .headline .gold{
-    background:linear-gradient(180deg,#FFF7CC 0%,#FFE27A 45%,#D9A73E 78%,#FFE999 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    text-shadow:none;
-    filter:drop-shadow(0 0 12px rgba(255,224,120,.35));
+    display: inline-block !important;
+    will-change: background-position;
+    filter: drop-shadow(0 0 16px rgba(255,214,110,.5)) drop-shadow(0 2px 3px rgba(2,5,13,.65));
   }
   .sig .gold{
-    background:linear-gradient(180deg,#FFF7CC 0%,#FFE27A 45%,#D9A73E 78%,#FFE999 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    text-shadow:none;
-    filter:drop-shadow(0 0 12px rgba(255,224,120,.35)) drop-shadow(0 2px 4px rgba(2,5,13,.85));
+    filter: drop-shadow(0 0 12px rgba(255,214,110,.42)) drop-shadow(0 2px 4px rgba(2,5,13,.85));
   }
   .stanza p .gold,
-  .epi-b p .gold{
-    background:linear-gradient(180deg,#FFF0A6 0%,#F2C95C 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    text-shadow:none;
-    filter:drop-shadow(0 0 8px rgba(255,224,120,.28));
+  .stanza p em.gold,
+  .epi-b p .gold,
+  .epi-b p em.gold{
+    display: inline-block !important;
+    background-image: linear-gradient(180deg, #FFF8CF 0%, #FFD24C 55%, #C9861A 100%) !important;
+    background-size: 100% 100%;
+    background-position: 0 0;
+    filter: drop-shadow(0 0 8px rgba(255,214,110,.32));
   }
+}
+@keyframes goldSweep{
+  0%{ background-position: -150% 0, 0 0; }
+  55%, 100%{ background-position: 250% 0, 0 0; }
 }
 
 /* 하단 UI (음악 · 일시정지) */
@@ -234,6 +260,7 @@ body{
 @media (prefers-reduced-motion:reduce){
   #musicBtn.beckon{animation:none}
   #hint{transition:none}
+  .years .gold,.headline .gold,.sig .gold{animation:none !important;background-position:250% 0,0 0 !important}
 }
 </style>
 </head>
@@ -303,7 +330,7 @@ body{
         </div>
 
         <section class="sunwrap" aria-label="해돋이와 서명">
-          <img class="sunbg" src="sunrise.jpg" width="756" height="1344" alt="" decoding="async">
+          <img class="sunbg" src="sunrise.jpg?v=3" width="756" height="1344" alt="" decoding="async">
           <div class="sunbody">
             <div class="stanza">
               <p>설레는 마음으로 맞이하는 <em class="gold">2027년,</em></p>
@@ -365,7 +392,7 @@ body{
   <button id="playBtn" type="button" aria-pressed="false" aria-label="자동 스크롤 일시정지"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ic-pause" d="M6.6 4.8h3.8v14.4H6.6zM13.6 4.8h3.8v14.4h-3.8z"/><path class="ic-play" d="M7.8 4.6v14.8L19.4 12z"/></svg></button>
 </div>
 
-<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="bgm.mp3?v=3" autoplay loop playsinline preload="auto"></audio>
 
 <script>
 (function(){
@@ -481,10 +508,12 @@ body{
     setPaused(!userPaused);
   });
 
-  /* ── 배경음악 ── */
+  /* ── 배경음악 (기본 켜기) — 로드 즉시 autoplay 시도, 정책상 막히면 첫 터치/클릭에 즉시 페이드인 재생 ── */
   var musicOn = false;
   var fadeTimer = 0;
-  var musicTried = false;
+  var autoplayBlocked = false;    // 브라우저 정책으로 자동재생이 거절된 경우에만 true
+  var userStopped = false;        // 사용자가 직접 끄기 버튼을 누르면 자동 재시작 금지
+  var gestureBound = false;
 
   function setMusicUI(){
     musicBtn.classList.toggle('on', musicOn);
@@ -504,23 +533,29 @@ body{
       if (u >= 1) { clearInterval(fadeTimer); if (done) done(); }
     }, 40);
   }
-  function playMusic(){
-    musicTried = true;
-    musicBtn.classList.remove('beckon');
+  function playMusic(opts){
+    opts = opts || {};
+    userStopped = false;
     try {
       bgm.volume = 0;
       var p = bgm.play();
       if (p && typeof p.then === 'function') {
         p.then(function(){
-          musicOn = true; setMusicUI(); fadeTo(0.85, 800);
+          musicOn = true; autoplayBlocked = false; setMusicUI();
+          musicBtn.classList.remove('beckon');
+          fadeTo(0.85, opts.fadeMs || 800);
         }).catch(function(){
           musicOn = false; setMusicUI();
+          if (!opts.fromGesture) { autoplayBlocked = true; bindGestureStart(); }
         });
       } else {
-        musicOn = true; setMusicUI(); fadeTo(0.85, 800);
+        musicOn = true; autoplayBlocked = false; setMusicUI();
+        musicBtn.classList.remove('beckon');
+        fadeTo(0.85, opts.fadeMs || 800);
       }
     } catch(err){
       musicOn = false; setMusicUI();
+      if (!opts.fromGesture) { autoplayBlocked = true; bindGestureStart(); }
     }
   }
   function stopMusic(){
@@ -528,36 +563,27 @@ body{
     fadeTo(0, 280, function(){ if (!musicOn) { try { bgm.pause(); } catch(err){} } });
   }
   musicBtn.addEventListener('click', function(){
-    if (musicOn) stopMusic(); else playMusic();
+    if (musicOn) { userStopped = true; stopMusic(); }   // 직접 끄면 자동 재시작 금지
+    else { playMusic({fromGesture:true}); }
   });
 
-  /* 첫 터치에 자연스럽게 재생 시도 (하단 버튼 터치는 제외) */
-  var firstGesture = false;
-  function onFirstGesture(e){
-    if (firstGesture) return;
+  /* 정책으로 자동재생이 막혔을 때만 연결: 화면 아무 곳이나 첫 터치/클릭/키 즉시 페이드인 재생 (하단 버튼 제외) */
+  function onGestureStart(e){
+    if (!autoplayBlocked || musicOn || userStopped) return;
     var t = e.target;
     if (t && t.closest && t.closest('.ui')) return;
-    firstGesture = true;
-    musicBtn.classList.remove('beckon');
-    if (!musicOn) playMusic();
+    playMusic({fromGesture:true});
   }
-  document.addEventListener('pointerdown', onFirstGesture, {capture:true, passive:true});
-  document.addEventListener('touchstart', onFirstGesture, {capture:true, passive:true});
+  function bindGestureStart(){
+    if (gestureBound) return;
+    gestureBound = true;
+    ['pointerdown','touchstart','click','keydown'].forEach(function(ev){
+      document.addEventListener(ev, onGestureStart, {capture:true, passive:true});
+    });
+  }
 
-  /* 로드 시 자동재생도 조용히 시도 (허용된 브라우저에서만 성공) */
-  window.addEventListener('load', function(){
-    if (musicTried) return;
-    try {
-      bgm.volume = 0;
-      var p = bgm.play();
-      if (p && typeof p.then === 'function') {
-        p.then(function(){
-          if (!musicTried) { musicTried = true; musicOn = true; setMusicUI(); musicBtn.classList.remove('beckon'); fadeTo(0.85, 900); }
-          else if (!musicOn) { try { bgm.pause(); } catch(err){} }
-        }).catch(function(){});
-      }
-    } catch(err){}
-  });
+  /* 페이지 로드 즉시 자동재생 시도 — 막히면 조용히 첫 터치 대기 (콘솔 에러 없음) */
+  playMusic({fromGesture:false, fadeMs:900});
 
   document.addEventListener('visibilitychange', function(){
     lastTs = 0;
