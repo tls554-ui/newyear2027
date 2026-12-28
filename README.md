@@ -3,9 +3,9 @@
 🌐 https://tls554-ui.github.io/newyear2027/
 
 - 부드러운 자동 스크롤(무한 반복, 30px/s) · 손가락/휠 스크롤 시 3초 뒤 자동 재개 · ⏸/▶ 버튼
-- 배경음악 `bgm.mp3` (`<audio loop autoplay>`) — 로드 즉시 재생 시도, 막히면 첫 터치에 페이드인 · 🎵 음악 켜기 / 🔇 음악 끄기
+- 배경음악 `bgm.mp3` (`<audio loop autoplay>`) — 기본 ON: 로드 즉시 재생 시도, 정책에 막히면 🎵 음악 ON(대기·펄스) 상태로 두고 첫 제스처(터치·휠·스크롤·클릭·키)에 즉시 페이드인 · 직접 끄면 🔇 음악 OFF(자동 재시작 안 함)
 - 금빛 별빛 입자(canvas) · 해돋이 · 1~4연 · 서명 · 에필로그 10줄
-- 금박은 전부 투명 PNG(3× 레티나): 제목·연도·서명(`gold-headline.png`, `gold-2026.png`, `gold-2027.png`, `gold-signature.png`) + 본문·에필로그 작은 강조어 11종(`gold-em-01.png`~`gold-em-11.png`, 인라인 1.05em) — 밝은 순금 그라데이션(#FFFFFF→#FFF7C2→#FFE45E→#E0A824→#FFF5B8), 브라우저 강제 다크모드에서도 색이 변하지 않는 불변 방식
+- 금박은 전부 투명 PNG(3× 레티나): 제목·연도·서명(`gold-headline.png`, `gold-2026.png`, `gold-2027.png`, `gold-signature.png`) + 본문·에필로그 작은 강조어 11종(`gold-em-01.png`~`gold-em-11.png`, 인라인 1.05em) — v6 밝은 순금 그라데이션(#FFFFFF→#FFFDE6→#FFF29C→#F4CC4D→#FFFAE0), 브라우저 강제 다크모드에서도 색이 변하지 않는 불변 방식
 - 광고·추적 스크립트 없음. 단독 정적 페이지 (외부 요청 0)
 
 2027 새해 복 많이 받으세요.
