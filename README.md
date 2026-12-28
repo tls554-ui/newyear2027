@@ -2,9 +2,10 @@
 
 🌐 https://tls554-ui.github.io/newyear2027/
 
-- 부드러운 자동 스크롤(무한 반복) · 손가락/휠 스크롤 시 3초 뒤 자동 재개 · ⏸/▶ 버튼
-- 배경음악 `bgm.mp3` (`<audio loop>`) — 🎵 음악 켜기 / 🔇 음악 끄기 버튼 또는 첫 터치로 재생
+- 부드러운 자동 스크롤(무한 반복, 30px/s) · 손가락/휠 스크롤 시 3초 뒤 자동 재개 · ⏸/▶ 버튼
+- 배경음악 `bgm.mp3` (`<audio loop autoplay>`) — 로드 즉시 재생 시도, 막히면 첫 터치에 페이드인 · 🎵 음악 켜기 / 🔇 음악 끄기
 - 금빛 별빛 입자(canvas) · 해돋이 · 1~4연 · 서명 · 에필로그 10줄
-- 광고·추적 스크립트 없음. 단독 정적 페이지 (`index.html`, `sunrise.jpg`, `bgm.mp3`, `og.png`, `NotoSerifKR-newyear.woff`)
+- 금빛 제목·연도·서명은 투명 금박 PNG(`gold-headline.png`, `gold-2026.png`, `gold-2027.png`, `gold-signature.png`, 3× 레티나) — 브라우저 강제 다크모드에서도 색이 변하지 않는 불변 방식. 본문 강조어(`em.gold`)는 단색 `#FFE680`
+- 광고·추적 스크립트 없음. 단독 정적 페이지 (외부 요청 0)
 
 2027 새해 복 많이 받으세요.
